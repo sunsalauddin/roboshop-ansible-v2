@@ -1,3 +1,7 @@
+
+- name: rint variables
+  debug:
+    msg: "COURSE: {{course}}, DURATION:{{duration}}"
 - name: application setup
   include_role:
     name: common
