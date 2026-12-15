@@ -30,14 +30,14 @@
     state: absent
   loop: "{{ directory_contents.files }}"
 
-- name: download frontend application
+- name: download "{{ component }}" application
   get_url:
-    url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/frontend-v4.zip
-    dest: /tmp/frontend.zip
+    url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/"{{ component }}"-v4.zip
+    dest: /tmp/"{{ component }}".zip
 
-- name: unzip frontend
+- name: unzip "{{ component }}"
   unarchive:
-    src: /tmp/frontend.zip
+    src: /tmp/"{{ component }}".zip
     dest: /usr/share/nginx/html/
     remote_src: yes
 
